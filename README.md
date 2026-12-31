@@ -61,3 +61,7 @@ This is a minimal scalar-autograd implementation intended to expose the mechanic
 - Andrej Karpathy — [Micrograd: building a tiny autograd engine](https://www.youtube.com/watch?v=VMj-3S1tku0)
 
 This is an independent implementation inspired by the lecture, not the official Micrograd repository.
+
+## License
+
+The original code in this repository is released under the [MIT License](LICENSE).
