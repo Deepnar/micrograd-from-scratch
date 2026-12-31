@@ -1,54 +1,63 @@
 # Micrograd From Scratch
 
-This repository contains a from-scratch reimplementation of a minimal automatic differentiation engine and a fully connected neural network, inspired by Andrej Karpathy’s *micrograd*.
+A notebook-based reimplementation of a tiny automatic-differentiation engine and fully connected neural network, built from first principles in Python.
 
-The goal of this project was not performance, but **deep conceptual understanding** of backpropagation, reverse-mode autodifferentiation, and neural network training.
+This project follows the Micrograd section of Andrej Karpathy's **Neural Networks: Zero to Hero** series. The focus is understanding how computation graphs, reverse-mode autodifferentiation, backpropagation, and gradient descent work—not performance or production use.
 
----
+## What is implemented
 
-## What This Project Implements
+### Scalar autograd engine
+- A `Value` class that stores a scalar value, its gradient, and its computation-graph history.
+- Operator overloading for addition, subtraction, multiplication, division, and powers.
+- Nonlinear operations including `tanh` and `exp`.
+- A topological traversal followed by reverse-mode backpropagation.
+- Gradient accumulation when a value contributes to multiple paths in a computation graph.
 
-### 1. Scalar Autograd Engine
-- Custom `Value` class supporting automatic differentiation
-- Operator overloading for arithmetic operations
-- Dynamic computation graph construction
-- Reverse-mode backpropagation via `.backward()`
-- Correct gradient accumulation for reused nodes
+### Computation-graph visualization
+- Graph tracing with Graphviz.
+- Visual inspection of values, operations, and gradients.
 
-### 2. Visualization
-- Computation graph visualization using Graphviz
-- Forward and backward flow inspection
+### Neural network
+- `Neuron`, `Layer`, and `MLP` abstractions.
+- Fully connected layers with `tanh` activations.
+- Parameter collection for training.
 
-### 3. Neural Network From First Principles
-- `Neuron`, `Layer`, and `MLP` abstractions
-- Fully connected architecture
-- Tanh activation
-- Manual parameter collection
+### Training example
+- A small toy dataset.
+- Mean squared error loss.
+- Manual gradient reset, backpropagation, and gradient-descent parameter updates.
 
-### 4. Training Loop
-- Mean squared error loss
-- Manual gradient descent
-- Parameter updates without external ML libraries
+## Repository contents
 
----
+| File | Description |
+| --- | --- |
+| `micrograd.ipynb` | The implementation, computation-graph examples, MLP, and training loop. |
+| `README.md` | Project overview and setup instructions. |
 
-## Why This Matters
+## Getting started
 
-Modern deep learning frameworks (PyTorch, TensorFlow) hide most of these details.
-This project reconstructs the core mechanics explicitly:
+1. Create and activate a Python environment.
+2. Install the notebook dependencies:
 
-- How gradients flow through a computation graph
-- Why backpropagation works
-- How neural networks are trained via gradient descent on a composed function
+   ```bash
+   python -m pip install jupyter numpy matplotlib graphviz
+   ```
 
----
+3. Install the **Graphviz system application** using your operating system's package manager. The Python `graphviz` package alone may not provide the Graphviz executable used to render diagrams.
+4. Start Jupyter:
 
-## Technologies Used
-- Python
-- NumPy
-- Graphviz (for visualization)
+   ```bash
+   jupyter lab micrograd.ipynb
+   ```
 
----
+Run the notebook cells from top to bottom.
 
-## References
-- Andrej Karpathy — *Neural Networks: Zero to Hero*
+## Scope
+
+This is an educational scalar-autograd implementation. It is intentionally small and is not a replacement for PyTorch or a general-purpose tensor/autodiff framework. The notebook makes the mechanics visible so they can be understood and experimented with directly.
+
+## Reference
+
+- Andrej Karpathy — [Neural Networks: Zero to Hero](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr) (Micrograd lecture).
+
+This repository is an independent learning implementation inspired by the lecture; it is not the official Micrograd repository.
