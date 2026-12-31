@@ -1,8 +1,8 @@
 # Micrograd From Scratch
 
-A notebook-based implementation of a tiny automatic-differentiation engine and fully connected neural network, built from first principles in Python.
+A notebook-based implementation of a scalar automatic-differentiation engine and fully connected neural network, built from first principles in Python.
 
-This project follows the Micrograd lecture in Andrej Karpathy's **Neural Networks: Zero to Hero** series. The focus is understanding computation graphs, reverse-mode autodifferentiation, backpropagation, and gradient-descent training—not performance or production use.
+The implementation follows the Micrograd lecture in Andrej Karpathy's **Neural Networks: Zero to Hero** series, with a focus on computation graphs, reverse-mode autodifferentiation, backpropagation, and gradient-descent training.
 
 ## What is implemented
 
@@ -54,10 +54,10 @@ Run the cells from top to bottom.
 
 ## Scope
 
-This is an educational scalar-autograd implementation. It is intentionally small and is not a replacement for PyTorch or a general-purpose tensor/autodiff framework. The notebook exposes the mechanics so they can be inspected and experimented with directly.
+This is a minimal scalar-autograd implementation intended to expose the mechanics of computation graphs and neural-network training. It is not a replacement for PyTorch or a general-purpose tensor/autodiff framework.
 
 ## Reference
 
 - Andrej Karpathy — [Micrograd: building a tiny autograd engine](https://www.youtube.com/watch?v=VMj-3S1tku0)
 
-This is an independent learning implementation inspired by the lecture, not the official Micrograd repository.
+This is an independent implementation inspired by the lecture, not the official Micrograd repository.
